@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InterviewCraft – Answer timed interview questions and get instant feedback with suggested answers." />
+  <meta name="author" content="Shubham Medda" />
+  <title>Interview – InterviewCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Theme toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+    <span class="theme-icon sun-icon"  aria-hidden="true">☀️</span>
+    <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <div class="app-wrapper">
+
+    <!-- ══════════════ INTERVIEW SCREEN ══════════════ -->
+    <section id="interviewScreen" class="screen active" aria-labelledby="questionText">
+      <div class="interview-container">
+
+        <!-- Top bar -->
+        <div class="interview-topbar">
+          <div class="interview-meta">
+            <span id="interviewCategory"   class="meta-badge" aria-label="Category"></span>
+            <span id="interviewDifficulty" class="meta-badge diff-badge" aria-label="Difficulty"></span>
+          </div>
+          <div class="timer-wrapper" role="timer" aria-live="polite" aria-label="Time remaining">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="timerDisplay" class="timer-display">60</span>
+            <span class="timer-label">sec</span>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section"
+             role="progressbar" aria-valuemin="0" aria-valuemax="100"
+             id="progressBar" aria-label="Interview progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-info">
+            <span id="questionCounter" class="question-counter" aria-live="polite">Question 1 of 10</span>
+            <span id="progressPercent" class="progress-percent">0%</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card card" id="questionCard">
+          <div class="question-number-badge" id="questionNumBadge" aria-hidden="true">Q1</div>
+          <h2 id="questionText" class="question-text" aria-live="polite"></h2>
+        </div>
+
+        <!-- Answer Area -->
+        <div class="answer-section card">
+          <label for="answerTextarea" class="answer-label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            Your Answer
+          </label>
+          <textarea id="answerTextarea" class="answer-textarea" rows="6"
+            placeholder="Type your answer here… Be as detailed as you can. Don't worry about perfection — practice makes perfect!"
+            aria-label="Write your answer here"></textarea>
+          <div class="char-counter">
+            <span id="charCount">0</span> characters
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="interview-actions" role="group" aria-label="Interview navigation">
+          <button id="prevBtn"   class="btn btn-secondary" aria-label="Previous question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Previous
+          </button>
+          <button id="skipBtn"   class="btn btn-warning" aria-label="Skip this question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+            Skip
+          </button>
+          <button id="nextBtn"   class="btn btn-primary" aria-label="Next question">
+            Next
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button id="finishBtn" class="btn btn-success" aria-label="Finish interview and see results">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Finish
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════ RESULTS SCREEN ══════════════ -->
+    <section id="resultsScreen" class="screen" aria-labelledby="resultsTitle">
+      <div class="results-container">
+
+        <div class="results-header">
+          <span class="results-trophy" aria-hidden="true">🏆</span>
+          <h2 id="resultsTitle" class="results-title">Interview Complete!</h2>
+          <p class="results-subtitle">Here's how you did</p>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-grid" role="list" aria-label="Interview summary statistics">
+          <div class="stat-card" role="listitem">
+            <span class="stat-card-icon" aria-hidden="true">📋</span>
+            <span class="stat-card-number"          id="statTotal">0</span>
+            <span class="stat-card-label">Total Questions</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card-icon" aria-hidden="true">✅</span>
+            <span class="stat-card-number answered"  id="statAnswered">0</span>
+            <span class="stat-card-label">Answered</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card-icon" aria-hidden="true">⏭️</span>
+            <span class="stat-card-number skipped"   id="statSkipped">0</span>
+            <span class="stat-card-label">Skipped</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card-icon" aria-hidden="true">📈</span>
+            <span class="stat-card-number percent"   id="statPercent">0%</span>
+            <span class="stat-card-label">Completion</span>
+          </div>
+          <div class="stat-card stat-card-wide" role="listitem">
+            <span class="stat-card-icon" aria-hidden="true">⏱️</span>
+            <span class="stat-card-number"          id="statTime">0:00</span>
+            <span class="stat-card-label">Total Time</span>
+          </div>
+        </div>
+
+        <!-- Performance Meter -->
+        <div class="performance-meter card" aria-label="Performance overview">
+          <h3 class="performance-title">Performance Overview</h3>
+          <div class="meter-bar-track" aria-hidden="true">
+            <div class="meter-bar-fill" id="meterFill"></div>
+          </div>
+          <p class="performance-message" id="performanceMessage"></p>
+        </div>
+
+        <!-- Detailed Review -->
+        <div class="question-review-section">
+          <h3 class="review-section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35M11 8v3M11 14h.01"/>
+            </svg>
+            Detailed Review
+          </h3>
+          <div id="questionReviewList" class="review-list" aria-label="Question review list"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="results-actions">
+          <button id="restartBtn" class="btn btn-secondary btn-large"
+                  aria-label="Restart and return to home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-3.86"/>
+            </svg>
+            Restart Interview
+          </button>
+          <button id="newInterviewBtn" class="btn btn-primary btn-large"
+                  aria-label="Configure a new interview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8"  y1="12" x2="16" y2="12"/>
+            </svg>
+            New Interview
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /app-wrapper -->
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Shubham Medda</span>
+        <span class="footer-separator" aria-hidden="true">·</span>
+        <a href="https://mail.google.com/mail/?view=cm&to=meddashubham00023@gmail.com"
+           target="_blank" rel="noopener noreferrer"
+           class="footer-contact-btn"
+           aria-label="Send email to Shubham Medda via Gmail"
+           title="Click to open Gmail and send an email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+          meddashubham00023@gmail.com
+        </a>
+      </div>
+      <div class="footer-right">
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer"
+           class="btn btn-hero" aria-label="Visit Digital Heroes Co website">
+          <span class="hero-icon" aria-hidden="true">🦸</span>
+          Built for Digital Heroes
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="pages/question/questions.js" defer></script>
+  <script src="pages/home/shared.js"        defer></script>
+  <script src="pages/question/interview.js" defer></script>
+</body>
+</html>

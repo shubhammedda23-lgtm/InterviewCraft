@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InterviewCraft – Configure your mock interview: choose category, difficulty, and number of questions." />
+  <meta name="author" content="Shubham Medda" />
+  <title>Configure Interview – InterviewCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Theme toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+    <span class="theme-icon sun-icon"  aria-hidden="true">☀️</span>
+    <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <!-- ══════════════ CONFIGURE SCREEN ══════════════ -->
+  <div class="app-wrapper">
+    <section id="setupScreen" class="screen active" aria-labelledby="setupTitle">
+      <div class="setup-container card">
+
+        <div class="screen-header">
+          <button class="btn btn-ghost btn-back" id="backToHome" aria-label="Back to home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back
+          </button>
+          <h1 id="setupTitle" class="screen-title">Configure Your Interview</h1>
+          <p class="screen-subtitle">Select your preferences to get started</p>
+        </div>
+
+        <form id="setupForm" novalidate aria-label="Interview configuration form">
+
+          <!-- Category -->
+          <fieldset class="form-group" id="categoryGroup">
+            <legend class="form-label">
+              <span class="label-icon" aria-hidden="true">📂</span>
+              Interview Category
+            </legend>
+            <div class="option-grid" role="group" aria-label="Select a category">
+              <label class="option-card" for="cat-hr">
+                <input type="radio" name="category" id="cat-hr" value="HR" />
+                <span class="option-card-inner">
+                  <span class="option-emoji" aria-hidden="true">🧑‍💼</span>
+                  <span class="option-name">HR</span>
+                  <span class="option-desc">Behavioural &amp; Soft Skills</span>
+                </span>
+              </label>
+              <label class="option-card" for="cat-html">
+                <input type="radio" name="category" id="cat-html" value="HTML" />
+                <span class="option-card-inner">
+                  <span class="option-emoji" aria-hidden="true">🌐</span>
+                  <span class="option-name">HTML</span>
+                  <span class="option-desc">Markup &amp; Structure</span>
+                </span>
+              </label>
+              <label class="option-card" for="cat-css">
+                <input type="radio" name="category" id="cat-css" value="CSS" />
+                <span class="option-card-inner">
+                  <span class="option-emoji" aria-hidden="true">🎨</span>
+                  <span class="option-name">CSS</span>
+                  <span class="option-desc">Styling &amp; Layout</span>
+                </span>
+              </label>
+              <label class="option-card" for="cat-js">
+                <input type="radio" name="category" id="cat-js" value="JavaScript" />
+                <span class="option-card-inner">
+                  <span class="option-emoji" aria-hidden="true">⚡</span>
+                  <span class="option-name">JavaScript</span>
+                  <span class="option-desc">Language &amp; Concepts</span>
+                </span>
+              </label>
+              <label class="option-card" for="cat-sql">
+                <input type="radio" name="category" id="cat-sql" value="SQL" />
+                <span class="option-card-inner">
+                  <span class="option-emoji" aria-hidden="true">🗄️</span>
+                  <span class="option-name">SQL</span>
+                  <span class="option-desc">Database Queries</span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="categoryError" role="alert" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- Difficulty -->
+          <fieldset class="form-group" id="difficultyGroup">
+            <legend class="form-label">
+              <span class="label-icon" aria-hidden="true">🎯</span>
+              Difficulty Level
+            </legend>
+            <div class="option-grid difficulty-grid" role="group" aria-label="Select difficulty">
+              <label class="option-card difficulty-card easy-card" for="diff-easy">
+                <input type="radio" name="difficulty" id="diff-easy" value="Easy" />
+                <span class="option-card-inner">
+                  <span class="diff-dot easy-dot" aria-hidden="true"></span>
+                  <span class="option-name">Easy</span>
+                  <span class="option-desc">Fundamentals &amp; Basics</span>
+                </span>
+              </label>
+              <label class="option-card difficulty-card medium-card" for="diff-medium">
+                <input type="radio" name="difficulty" id="diff-medium" value="Medium" />
+                <span class="option-card-inner">
+                  <span class="diff-dot medium-dot" aria-hidden="true"></span>
+                  <span class="option-name">Medium</span>
+                  <span class="option-desc">Intermediate Concepts</span>
+                </span>
+              </label>
+              <label class="option-card difficulty-card hard-card" for="diff-hard">
+                <input type="radio" name="difficulty" id="diff-hard" value="Hard" />
+                <span class="option-card-inner">
+                  <span class="diff-dot hard-dot" aria-hidden="true"></span>
+                  <span class="option-name">Hard</span>
+                  <span class="option-desc">Advanced &amp; Expert</span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="difficultyError" role="alert" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- Question Count -->
+          <fieldset class="form-group" id="countGroup">
+            <legend class="form-label">
+              <span class="label-icon" aria-hidden="true">🔢</span>
+              Number of Questions
+            </legend>
+            <div class="option-grid count-grid" role="group" aria-label="Select number of questions">
+              <label class="option-card count-card" for="count-5">
+                <input type="radio" name="questionCount" id="count-5" value="5" />
+                <span class="option-card-inner">
+                  <span class="count-number">5</span>
+                  <span class="option-desc">~5 minutes</span>
+                </span>
+              </label>
+              <label class="option-card count-card" for="count-10">
+                <input type="radio" name="questionCount" id="count-10" value="10" />
+                <span class="option-card-inner">
+                  <span class="count-number">10</span>
+                  <span class="option-desc">~10 minutes</span>
+                </span>
+              </label>
+              <label class="option-card count-card" for="count-15">
+                <input type="radio" name="questionCount" id="count-15" value="15" />
+                <span class="option-card-inner">
+                  <span class="count-number">15</span>
+                  <span class="option-desc">~15 minutes</span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="countError" role="alert" aria-live="polite"></p>
+          </fieldset>
+
+          <button type="submit" id="beginBtn" class="btn btn-primary btn-large btn-full">
+            <span>Begin Interview</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </button>
+
+        </form>
+      </div>
+    </section>
+  </div><!-- /app-wrapper -->
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Shubham Medda</span>
+        <span class="footer-separator" aria-hidden="true">·</span>
+        <a href="https://mail.google.com/mail/?view=cm&to=meddashubham00023@gmail.com"
+           target="_blank" rel="noopener noreferrer"
+           class="footer-contact-btn"
+           aria-label="Send email to Shubham Medda via Gmail"
+           title="Click to open Gmail and send an email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+          meddashubham00023@gmail.com
+        </a>
+      </div>
+      <div class="footer-right">
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer"
+           class="btn btn-hero" aria-label="Visit Digital Heroes Co website">
+          <span class="hero-icon" aria-hidden="true">🦸</span>
+          Built for Digital Heroes
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="pages/home/shared.js"       defer></script>
+  <script src="pages/configure/configure.js" defer></script>
+</body>
+</html>

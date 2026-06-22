@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="InterviewCraft – Practice HR and Technical Interview questions with instant feedback. Master HTML, CSS, JavaScript, SQL, and HR questions at any difficulty." />
+  <meta name="keywords"
+    content="mock interview, interview practice, HR interview, technical interview, JavaScript interview, SQL interview" />
+  <meta name="author" content="Shubham Medda" />
+  <title>InterviewCraft – Mock Interview Practice Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Theme toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+    <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
+    <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <!-- ══════════════ HOME SCREEN ══════════════ -->
+  <div class="app-wrapper">
+    <main id="homeScreen" class="screen active" aria-labelledby="homeTitle">
+      <div class="home-container">
+
+        <div class="logo-wrapper">
+          <div class="logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+              <circle cx="24" cy="24" r="22" fill="url(#grad1)" />
+              <path d="M15 18L24 12L33 18V30L24 36L15 30V18Z" fill="white" fill-opacity="0.9" />
+              <path d="M24 18V30M19 21L24 18L29 21" stroke="#2563EB" stroke-width="2" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#1D4ED8" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 id="homeTitle" class="app-name">InterviewCraft</h1>
+        </div>
+
+        <p class="tagline">Practice HR and Technical Interviews Anytime, Anywhere.</p>
+
+        <p class="home-description">
+          Master your interview skills with curated questions across
+          <strong>5 categories</strong> and <strong>3 difficulty levels</strong>.
+          Get instant feedback on your answers, track your performance, and walk
+          into every interview with confidence.
+        </p>
+
+        <div class="home-stats" role="list" aria-label="Platform statistics">
+          <div class="stat-chip" role="listitem">
+            <span class="stat-number">200+</span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="stat-chip" role="listitem">
+            <span class="stat-number">5</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat-chip" role="listitem">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Difficulties</span>
+          </div>
+        </div>
+
+        <a href="configure.html" id="startBtn" class="btn btn-primary btn-large" aria-label="Start your mock interview">
+          <span>Start Interview</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+
+      </div>
+    </main>
+  </div><!-- /app-wrapper -->
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Shubham Medda</span>
+        <span class="footer-separator" aria-hidden="true">·</span>
+        <a href="https://mail.google.com/mail/?view=cm&to=meddashubham00023@gmail.com" target="_blank"
+          rel="noopener noreferrer" class="footer-contact-btn" aria-label="Send email to Shubham Medda via Gmail"
+          title="Click to open Gmail and send an email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M2 7l10 7 10-7" />
+          </svg>
+          meddashubham00023@gmail.com
+        </a>
+      </div>
+      <div class="footer-right">
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="btn btn-hero"
+          id="digitalHeroesBtn" aria-label="Visit Digital Heroes Co website">
+          <span class="hero-icon" aria-hidden="true">🦸</span>
+          Built for Digital Heroes
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="pages/home/shared.js" defer></script>
+</body>
+
+</html>
